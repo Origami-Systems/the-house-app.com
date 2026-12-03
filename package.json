@@ -16,15 +16,15 @@
         "@astrojs/check": "0.9.12",
         "@astrojs/compiler-rs": "^0.5.3",
         "@astrojs/mdx": "8.1.6",
-        "@astrojs/rss": "4.0.19",
-        "@astrojs/sitemap": "3.7.6",
+        "@astrojs/rss": "4.0.20",
+        "@astrojs/sitemap": "3.7.7",
         "@astrojs/vue": "7.1.6",
-        "@lucide/astro": "^1.77.0",
-        "@origami-systems/config": "^2.4.1",
-        "@origami-systems/ui": "^7.0.4",
-        "astro": "7.4.13",
+        "@lucide/astro": "^1.86.0",
+        "@origami-systems/config": "^2.5.0",
+        "@origami-systems/ui": "^7.3.5",
+        "astro": "7.4.14",
         "sass": "^1.103.1",
-        "sharp": "^0.35.5",
+        "sharp": "^0.35.6",
         "vue": "catalog:vue"
     },
     "devDependencies": {
@@ -39,7 +39,7 @@
     "devEngines": {
         "packageManager": {
             "name": "pnpm",
-            "version": "12.23.0",
+            "version": "12.26.0",
             "onFail": "download"
         },
         "runtime": {

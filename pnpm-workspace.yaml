@@ -1,6 +1,6 @@
 configDependencies:
-    "@origami-systems/pnpm-config": 0.0.4
-
+    "@origami-systems/pnpm-config": 1.0.0
+    "@origami-systems/pnpm-catalog": 0.0.2
 include:
     "@origami-systems/pnpm-config":
         - minimumReleaseAge
@@ -11,15 +11,14 @@ include:
         - strictPeerDependencies
         - autoDedupe
         - lockfile
-        - catalogs
         - overrides
         - peerDependencyRules
-
+    "@origami-systems/pnpm-catalog":
+        - catalogs
 allowBuilds:
     "@parcel/watcher": true
     esbuild: true
     sharp: true
-
 minimumReleaseAgeExclude:
     - "@origami-systems/*"
     - "@astrojs/*"
