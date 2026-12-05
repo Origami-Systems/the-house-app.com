@@ -1,0 +1,30 @@
+[
+    {
+        "relation": ["delegate_permission/common.get_login_creds"],
+        "target": {
+            "namespace": "web",
+            "site": "https://the-house-app.com"
+        }
+    },
+    {
+        "relation": ["delegate_permission/common.get_login_creds"],
+        "target": {
+            "namespace": "web",
+            "site": "https://origamisystems.org"
+        }
+    },
+    {
+        "relation": ["delegate_permission/common.get_login_creds"],
+        "target": {
+            "namespace": "web",
+            "site": "https://app.the-house-app.com"
+        }
+    },
+    {
+        "relation": ["delegate_permission/common.get_login_creds"],
+        "target": {
+            "namespace": "web",
+            "site": "https://account.origamisystems.org"
+        }
+    }
+]
