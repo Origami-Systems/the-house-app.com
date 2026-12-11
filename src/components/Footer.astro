@@ -15,7 +15,9 @@ import IconLight from "@assets/icons/light/icon.png";
                     class="brand-icon"
                 />
                 <div>
-                    <strong>Origami Systems</strong>
+                    <a href="https://origamisystems.org" class="company-link">
+                        <strong>Origami Systems</strong>
+                    </a>
                     <p>
                         &copy; 2024-{new Date().getFullYear()} Origami Systems LLC.
                         All rights reserved.
@@ -114,6 +116,12 @@ import IconLight from "@assets/icons/light/icon.png";
     .brand strong {
         color: var(--text-0);
         font-size: 1.05rem;
+    }
+    .company-link {
+        text-decoration: none;
+    }
+    .company-link:hover strong {
+        color: var(--accent);
     }
     .brand p {
         margin: 0.3rem 0 0;
