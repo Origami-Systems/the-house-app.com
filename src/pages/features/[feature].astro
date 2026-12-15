@@ -1,0 +1,148 @@
+---
+import GuideHeader from "@/guides/GuideHeader.astro";
+import MainLayout from "~/layouts/MainLayout.astro";
+import GuideIcon from "@/guides/GuideIcon.astro";
+import ExploreHouse from "@/ExploreHouse.astro";
+import { guide } from "~/utils/houseGuide";
+export function getStaticPaths() {
+    return guide.features.map((feature) => ({
+        params: { feature: feature.slug },
+        props: { feature },
+    }));
+}
+const { feature } = Astro.props;
+const others = guide.features.filter((other) => other.slug !== feature.slug);
+---
+
+<MainLayout
+    title={feature.title}
+    description={feature.summary}
+    mainClass="marketing guide-page"
+>
+    <GuideHeader feature={feature} />
+
+    <article class="page-section detail">
+        {feature.sections.map((section) => (
+            <section>
+                <h2>{section.heading}</h2>
+                <p>{section.body}</p>
+                {"points" in section && (
+                    <ul>
+                        {section.points.map((point) => (
+                            <li>{point}</li>
+                        ))}
+                    </ul>
+                )}
+            </section>
+        ))}
+    </article>
+
+    <section class="page-section">
+        <div class="section-intro">
+            <h2>More in {guide.name}.</h2>
+        </div>
+        <ul class="more">
+            {others.map((other) => (
+                <li>
+                    <a href={`/features/${other.slug}`}>
+                        <span class="feature-icon">
+                            <GuideIcon name={other.icon} size={20} />
+                        </span>
+                        <strong>{other.title}</strong>
+                    </a>
+                </li>
+            ))}
+            <li>
+                <a href="/who-its-for">
+                    <span class="feature-icon">
+                        <GuideIcon name="users" size={20} />
+                    </span>
+                    <strong>Who it's for</strong>
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <ExploreHouse />
+</MainLayout>
+
+<style>
+    .detail {
+        gap: 0;
+    }
+    .detail section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        gap: 1rem 3rem;
+        border-top: 2px solid var(--background-1);
+        padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+    }
+    .detail section:last-child {
+        padding-bottom: 0;
+    }
+    .detail h2 {
+        margin: 0;
+        color: var(--text-0);
+        font-size: 1.4rem;
+        line-height: 1.25;
+    }
+    .detail p,
+    .detail ul {
+        grid-column: 2;
+        margin: 0;
+        color: var(--text-1);
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+    .detail ul {
+        padding-left: 1.2rem;
+        color: var(--subtext-0);
+    }
+    .detail li + li {
+        margin-top: 0.5rem;
+    }
+    .more {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .more li {
+        flex: 1 1 17rem;
+    }
+    .more:has(> li:nth-child(4):last-child) li {
+        flex-basis: max(45%, 18rem);
+    }
+    .more a {
+        height: 100%;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: var(--space-control);
+        border: var(--border);
+        border-radius: var(--border-radius);
+        background: var(--card-background);
+        padding: 10px 16px 10px 10px;
+        color: inherit;
+        text-decoration: none;
+    }
+    .more a:is(:hover, :focus-visible) {
+        border-color: var(--accent);
+    }
+    .more .feature-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+    @media (max-width: 700px) {
+        .detail section {
+            grid-template-columns: 1fr;
+        }
+        .detail p,
+        .detail ul {
+            grid-column: 1;
+        }
+    }
+</style>

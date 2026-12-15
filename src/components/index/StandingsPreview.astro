@@ -86,11 +86,6 @@
         font-weight: 800;
         text-align: center;
     }
-    .standing-row > strong:not(.points) {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
     .points {
         font-variant-numeric: tabular-nums;
     }
@@ -125,7 +120,7 @@
 
     @media (max-width: 850px) {
         .product-preview {
-            width: min(520px, calc(100% - 14px));
+            width: min(520px, 100%);
             margin-inline: auto;
         }
     }

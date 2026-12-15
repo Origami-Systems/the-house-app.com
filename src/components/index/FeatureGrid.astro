@@ -1,12 +1,25 @@
 ---
-import { CalendarDays, Megaphone, Trophy, Users } from "@lucide/astro";
+import {
+    ArrowRight,
+    CalendarDays,
+    Megaphone,
+    Trophy,
+    Users,
+} from "@lucide/astro";
 import { Card } from "@origami-systems/ui";
 ---
 
 <section class="feature-grid" aria-label="Features">
     <Card class="feature points">
-        <i class="feature-icon"><Trophy size={24} /></i>
-        <h3>Points that feel immediate</h3>
+        <i class="feature-icon">
+            <Trophy size={24} />
+        </i>
+        <h3>
+            <a href="/features/points">
+                Points that feel immediate{" "}
+                <ArrowRight size={18} aria-hidden="true" />
+            </a>
+        </h3>
         <p>
             Award points as good work happens. Reusable point options help staff
             stay consistent, while live standings show students the result.
@@ -24,30 +37,54 @@ import { Card } from "@origami-systems/ui";
         </div>
     </Card>
     <Card class="feature house">
-        <i class="feature-icon"><Users size={24} /></i>
-        <h3>Your houses, your identity</h3>
+        <i class="feature-icon">
+            <Users size={24} />
+        </i>
+        <h3>
+            <a href="/features/members">
+                Your houses, your identity{" "}
+                <ArrowRight size={18} aria-hidden="true" />
+            </a>
+        </h3>
         <p>
             Use your own names, colors, mottos, student leaders, and staff. The
             app fits the system you already have.
         </p>
     </Card>
     <Card class="feature updates">
-        <i class="feature-icon"><Megaphone size={24} /></i>
-        <h3>One place for updates</h3>
+        <i class="feature-icon">
+            <Megaphone size={24} />
+        </i>
+        <h3>
+            <a href="/features/announcements">
+                One place for updates{" "}
+                <ArrowRight size={18} aria-hidden="true" />
+            </a>
+        </h3>
         <p>
             Publish announcements to the right people so the latest news does
             not get buried in another inbox.
         </p>
     </Card>
     <Card class="feature events calendar-feature">
-        <i class="feature-icon"><CalendarDays size={24} /></i>
-        <h3>Events everyone can find</h3>
+        <i class="feature-icon">
+            <CalendarDays size={24} />
+        </i>
+        <h3>
+            <a href="/features/calendars">
+                Events everyone can find{" "}
+                <ArrowRight size={18} aria-hidden="true" />
+            </a>
+        </h3>
         <p>
             Share calendars with students, leaders, and staff. Add the details
             and attachments people need before the day arrives.
         </p>
         <div class="calendar">
-            <b><strong>07</strong><small>JAN</small></b>
+            <b>
+                <strong>07</strong>
+                <small>JAN</small>
+            </b>
             <span>
                 <strong>House games</strong>
                 <small>Field house · 11:00 AM</small>
@@ -59,11 +96,12 @@ import { Card } from "@origami-systems/ui";
 <style>
     .feature-grid {
         display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-areas:
             "points points"
             "house updates"
             "events events";
-        gap: 10px;
+        gap: 1rem;
         width: min(1000px, 100%);
     }
     .feature {
@@ -74,10 +112,17 @@ import { Card } from "@origami-systems/ui";
     }
     .feature :global(.v-container) {
         display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 2rem;
         grid-template-areas:
             "icon example"
             "title example"
             "text example";
+    }
+    .house :global(.v-container),
+    .updates :global(.v-container) {
+        grid-template-columns: 1fr;
+        grid-template-areas: "icon" "title" "text";
     }
     .feature i {
         grid-area: icon;
@@ -85,6 +130,17 @@ import { Card } from "@origami-systems/ui";
     .feature h3 {
         grid-area: title;
         margin: 0;
+    }
+    h3 a {
+        color: inherit;
+        text-decoration: none;
+    }
+    h3 a:is(:hover, :focus-visible) {
+        text-decoration: underline;
+    }
+    h3 a svg {
+        vertical-align: middle;
+        color: var(--accent);
     }
     .feature p {
         grid-area: text;
@@ -175,6 +231,7 @@ import { Card } from "@origami-systems/ui";
     }
     @media (max-width: 850px) {
         .feature-grid {
+            grid-template-columns: minmax(0, 1fr);
             grid-template-areas:
                 "points"
                 "house"
@@ -182,6 +239,7 @@ import { Card } from "@origami-systems/ui";
                 "events";
         }
         .feature :global(.v-container) {
+            grid-template-columns: minmax(0, 1fr);
             grid-template-areas:
                 "icon"
                 "title"

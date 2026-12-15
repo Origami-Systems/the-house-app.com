@@ -46,10 +46,16 @@ const { Content } = await render(post);
 
 <style>
     .blog {
-        width: 80vw;
+        width: min(100%, 760px);
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .blog h1 {
+        margin: 0 0 1rem;
+        line-height: 1.2;
     }
     .blog header {
-        margin-bottom: 1rem;
         text-align: left;
 
         .description {
@@ -59,5 +65,15 @@ const { Content } = await render(post);
 
     hr {
         width: 100%;
+        margin-block: 1.5rem;
+    }
+
+    .content :global(:is(h2, h3, h4, h5, h6)) {
+        margin-block: 2rem 0.75rem;
+        line-height: 1.3;
+    }
+
+    .content :global(li + li) {
+        margin-top: 0.5rem;
     }
 </style>

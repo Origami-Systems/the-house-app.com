@@ -127,7 +127,7 @@ const submit = async () => {
 .form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 1rem;
     width: 100%;
 }
 </style>

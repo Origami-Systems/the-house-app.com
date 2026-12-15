@@ -1,0 +1,83 @@
+---
+import { ChevronRight } from "@lucide/astro";
+import { LargeTitleText } from "@origami-systems/ui";
+import { guide, type Feature } from "~/utils/houseGuide";
+import GuideIcon from "./GuideIcon.astro";
+
+interface Props {
+    feature?: Feature;
+}
+
+const { feature } = Astro.props;
+---
+
+<header class="page-section">
+    <div class="product">
+        <a href="/">
+            {["light", "dark"].map((mode) => (
+                <img
+                    class={mode + "-icon"}
+                    src={`/icons/${mode}/icon.svg`}
+                    width="32"
+                    height="32"
+                    alt=""
+                />
+            ))}
+            {guide.name}
+            <ChevronRight size={18} aria-hidden="true" />
+        </a>
+    </div>
+    <LargeTitleText>{feature?.title ?? guide.whoHeading}</LargeTitleText>
+    <div class="summary">
+        {feature && (
+            <span class="feature-icon">
+                <GuideIcon name={feature.icon} />
+            </span>
+        )}
+        <p class="lede">{feature?.summary ?? guide.whoLede}</p>
+    </div>
+</header>
+
+<style>
+    header {
+        gap: clamp(1.25rem, 2.5vw, 1.75rem);
+    }
+    .product,
+    a,
+    .summary {
+        display: flex;
+        align-items: center;
+        gap: var(--space-control);
+    }
+    .product {
+        flex-wrap: wrap;
+    }
+    a {
+        color: var(--text-0);
+        font-weight: var(--weight-heading);
+        text-decoration: none;
+    }
+    a:hover,
+    a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    .product :global(.label) {
+        color: var(--text-0);
+    }
+    .dark-icon,
+    :global(html.dark) .light-icon {
+        display: none;
+    }
+    :global(html.dark) .dark-icon {
+        display: block;
+    }
+    header :global(.large-title) {
+        margin: 0;
+        font-size: clamp(2rem, 8vw, 4.75rem);
+        overflow-wrap: anywhere;
+    }
+    .lede {
+        max-width: 65ch;
+    }
+</style>

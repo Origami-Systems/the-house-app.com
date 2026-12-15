@@ -1,0 +1,156 @@
+main#title-bar-layout.marketing {
+    width: min(1180px, 100%);
+    margin-inline: auto;
+    gap: 6rem;
+    padding: clamp(2.5rem, 6vw, 5rem) 16px 5rem;
+}
+:where(.marketing) .page-section {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3vw, 2rem);
+    width: min(1000px, 100%);
+}
+:where(.marketing) .section-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-control);
+    max-width: 720px;
+}
+:where(.marketing) .section-intro.centered {
+    align-self: center;
+    text-align: center;
+}
+:where(.marketing) .section-intro h2 {
+    margin: 0;
+    color: var(--text-0);
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    font-weight: var(--weight-heading);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+:where(.marketing) .section-intro p,
+:where(.marketing) .lede {
+    margin: 0;
+    color: var(--subtext-0);
+    font-size: 1.1rem;
+    line-height: 1.65;
+}
+.marketing .card-grid-wide > .card,
+.marketing .card-grid-wide .card {
+    max-width: unset;
+}
+.marketing .card p {
+    margin: 0;
+    color: var(--subtext-0);
+    line-height: 1.65;
+}
+:where(.marketing) .feature-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+:where(.marketing) .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-control);
+}
+:where(.marketing) .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    border: var(--border);
+    border-radius: calc(var(--border-radius) + 6px);
+    background: var(--card-background);
+    padding: clamp(2rem, 5vw, 4rem);
+    width: min(1000px, 100%);
+}
+:where(.marketing) .cta .actions {
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 220px;
+}
+:where(.marketing) .cta .actions a,
+:where(.marketing) .cta .actions button {
+    width: 100%;
+}
+@media (max-width: 850px) {
+    main#title-bar-layout.marketing {
+        gap: 4.5rem;
+    }
+    :where(.marketing) .cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    :where(.marketing) .cta {
+        gap: var(--space-section);
+    }
+    :where(.marketing) .cta .actions {
+        flex-direction: row;
+        width: auto;
+    }
+    :where(.marketing) .cta .actions a,
+    :where(.marketing) .cta .actions button {
+        width: auto;
+    }
+}
+@media (max-width: 430px) {
+    :where(.marketing) .actions,
+    :where(.marketing) .cta .actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    :where(.marketing) .actions a,
+    :where(.marketing) .actions button,
+    :where(.marketing) .cta .actions a,
+    :where(.marketing) .cta .actions button {
+        width: 100%;
+    }
+}
+:where(.marketing) .cta-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-control);
+}
+:where(.marketing) .cta h2 {
+    margin: 0;
+    color: var(--text-0);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+.marketing .large-title {
+    text-wrap: balance;
+}
+:where(.marketing) .cta p {
+    margin: 0;
+    max-width: 560px;
+    color: var(--subtext-0);
+    line-height: 1.65;
+}
+:where(.marketing) .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-control);
+}
+.marketing .card,
+.marketing .card .v-container {
+    row-gap: 1rem;
+}
+.marketing .card .v-container {
+    flex: 1;
+}
+main#title-bar-layout.guide-page {
+    gap: clamp(3rem, 6vw, 4.5rem);
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+}
+.guide-page .section-intro h2 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}

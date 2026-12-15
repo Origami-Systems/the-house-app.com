@@ -18,6 +18,13 @@ import { Card } from "@origami-systems/ui";
 
 <style lang="scss">
     .acard {
+        width: min(100%, 700px);
+        line-height: 1.65;
+
+        :global(.v-container) {
+            gap: 1.25rem;
+        }
+
         :global(.card) {
             width: 100%;
             max-width: 700px;

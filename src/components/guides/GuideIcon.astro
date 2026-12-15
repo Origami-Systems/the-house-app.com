@@ -1,0 +1,32 @@
+---
+import {
+    CalendarDays,
+    HeartHandshake,
+    Megaphone,
+    QrCode,
+    School,
+    Swords,
+    Trophy,
+    UsersRound,
+    Medal,
+} from "@lucide/astro";
+const icons = {
+    trophy: Trophy,
+    swords: Swords,
+    megaphone: Megaphone,
+    calendar: CalendarDays,
+    users: UsersRound,
+    qr: QrCode,
+    school: School,
+    heart: HeartHandshake,
+    trophyCup: Medal,
+};
+interface Props {
+    name: keyof typeof icons;
+    size?: number;
+}
+const { name, size = 24 } = Astro.props;
+const Icon = icons[name];
+---
+
+<Icon size={size} aria-hidden="true" />

@@ -36,8 +36,16 @@ import BugsAndFeatureRequests from "@/bugs-tracker/BugsAndFeatureRequests.vue";
     .bugs {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 1.5rem;
         align-items: center;
+
+        p {
+            line-height: 1.7;
+        }
+
+        :global(.v-container) {
+            gap: 1rem;
+        }
 
         :global(.card) {
             margin-bottom: 0px;

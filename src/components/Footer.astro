@@ -1,84 +1,103 @@
 ---
-import { Image } from "astro:assets";
-import IconLight from "@assets/icons/light/icon.png";
+const socials = [
+    ["Instagram", "https://www.instagram.com/the_house_app"],
+    ["Facebook", "https://www.facebook.com/origamisystemsllc"],
+    ["LinkedIn", "https://www.linkedin.com/company/origami-systems"],
+    ["X", "https://x.com/_origamisystems"],
+];
 ---
 
 <footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-main">
-            <div class="brand">
-                <Image
-                    src={IconLight}
+    <div class="inner">
+        <div class="main">
+            <a class="brand" href="/" aria-label="The House App home">
+                <img
+                    class="light-logo"
+                    src="/icons/light/wordmark.svg"
                     alt="The House App"
-                    width="58"
-                    height="58"
-                    class="brand-icon"
                 />
+                <img
+                    class="dark-logo"
+                    src="/icons/dark/wordmark.svg"
+                    alt="The House App"
+                />
+            </a>
+            <nav aria-label="Footer">
                 <div>
-                    <a href="https://origamisystems.org" class="company-link">
-                        <strong>Origami Systems</strong>
+                    <h2>Products</h2>
+                    <a href="/">The House App</a>
+                    <a href="https://origamisystems.org/signups">
+                        The Signups App
                     </a>
-                    <p>
-                        &copy; 2024-{new Date().getFullYear()} Origami Systems LLC.
-                        All rights reserved.
-                    </p>
+                    <a href="https://origamisystems.org/grades">
+                        The Grades App
+                    </a>
+                    <a href="https://origamisystems.org/shows">The Shows App</a>
                 </div>
-            </div>
-
-            <nav class="footer-links" aria-label="Footer navigation">
                 <div>
-                    <p>Product</p>
-                    <a href="/">Home</a>
+                    <h2>Who We Serve</h2>
+                    <a href="/who-its-for">Who it’s for</a>
+                    <a href="https://origamisystems.org/schools">Schools</a>
+                    <a href="https://origamisystems.org/churches">Churches</a>
+                    <a href="https://origamisystems.org/organizations">
+                        Organizations
+                    </a>
+                </div>
+                <div>
+                    <h2>Company</h2>
+                    <a href="https://origamisystems.org">Origami Systems</a>
+                    <a href="https://origamisystems.org/about">About</a>
                     <a href="/blog">Blog</a>
-                    <a href="/docs">Docs</a>
+                    <a href="/contact">Contact</a>
+                    <a href="https://origamisystems.org/products">
+                        All Products
+                    </a>
                 </div>
                 <div>
-                    <p>Support</p>
+                    <h2>Help</h2>
+                    <a
+                        href="https://account.origamisystems.org"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Account
+                    </a>
+                    <a href="/docs" target="_blank" rel="noopener noreferrer">
+                        Docs
+                    </a>
                     <a
                         href="https://help.origamisystems.org/house/faq"
-                        rel="noopener noreferrer"
                         target="_blank"
+                        rel="noopener noreferrer"
                     >
                         FAQ
                     </a>
-                    <a href="/bugs-tracker">Bugs</a>
-                    <a href="/contact">Contact</a>
+                    <a href="/bugs-tracker">Report a Bug</a>
                     <a
                         href="https://status.origamisystems.org"
                         target="_blank"
-                        rel="noopener noreferrer">Status</a
+                        rel="noopener noreferrer"
                     >
-                </div>
-                <div>
-                    <p>Socials</p>
-                    <a
-                        href="https://www.instagram.com/the_house_app"
-                        target="_blank"
-                        rel="noopener noreferrer">Instagram</a
-                    >
-                    <a
-                        href="https://www.facebook.com/origamisystemsllc"
-                        target="_blank"
-                        rel="noopener noreferrer">Facebook</a
-                    >
-                    <a
-                        href="https://www.linkedin.com/company/origami-systems"
-                        target="_blank"
-                        rel="noopener noreferrer">LinkedIn</a
-                    >
-                    <a
-                        href="https://x.com/_origamisystems"
-                        target="_blank"
-                        rel="noopener noreferrer">X</a
-                    >
+                        Status
+                    </a>
                 </div>
             </nav>
         </div>
-
-        <div class="footer-bottom">
-            <div>
-                <a href="/privacy">Privacy</a>
+        <div class="bottom">
+            <small>
+                &copy; 2024–{new Date().getFullYear()} Origami Systems LLC. All
+                rights reserved.
+            </small>
+            <div class="legal">
                 <a href="/terms">Terms</a>
+                <a href="/privacy">Privacy</a>
+            </div>
+            <div class="socials">
+                {socials.map(([name, href]) => (
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                        {name}
+                    </a>
+                ))}
             </div>
         </div>
     </div>
@@ -86,114 +105,129 @@ import IconLight from "@assets/icons/light/icon.png";
 
 <style>
     .footer {
-        margin-top: 7rem;
+        margin-top: clamp(2rem, 5vw, 4rem);
         border-top: var(--divider-thin);
-        transition: var(--transitions);
+        color: var(--subtext-0);
+        font-size: 0.925rem;
+        text-align: left;
     }
-    .footer-inner {
-        width: min(1180px, 100%);
+    .inner {
+        max-width: 1180px;
         margin-inline: auto;
-        padding: 3rem 2rem 1.5rem;
+        padding: clamp(2rem, 4vw, 3.5rem) 16px 1rem;
     }
-    .footer-main {
-        display: grid;
-        grid-template-columns: minmax(260px, 1fr) auto;
-        gap: clamp(3rem, 8vw, 8rem);
-        align-items: start;
+    .main,
+    .bottom,
+    .legal,
+    .socials {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+    .main {
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 2rem;
     }
     .brand {
+        width: 165px;
+        flex-shrink: 0;
+        line-height: 0;
+    }
+    .brand img {
+        width: 100%;
+        height: auto;
+    }
+    .dark-logo,
+    :global(html.dark) .light-logo {
+        display: none;
+    }
+    :global(html.dark) .dark-logo {
+        display: block;
+    }
+    nav {
+        display: grid;
+        grid-template-columns: repeat(4, max-content);
+        justify-content: space-between;
+        width: min(100%, 800px);
+        gap: 1.5rem;
+    }
+    h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1rem;
+        color: var(--text-0);
+    }
+    a {
         display: flex;
         align-items: center;
-        gap: 1rem;
-        max-width: 360px;
-        text-align: left;
-    }
-    .brand-icon {
-        flex-shrink: 0;
-        border-radius: 0.7rem;
-        user-select: none;
-    }
-    .brand strong {
-        color: var(--text-0);
-        font-size: 1.05rem;
-    }
-    .company-link {
-        text-decoration: none;
-    }
-    .company-link:hover strong {
-        color: var(--accent);
-    }
-    .brand p {
-        margin: 0.3rem 0 0;
-        color: var(--subtext-0);
-        line-height: 1.5;
-    }
-    .footer-links {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(90px, 1fr));
-        gap: clamp(2rem, 5vw, 4.5rem);
-        text-align: left;
-    }
-    .footer-links p {
-        margin: 0 0 0.7rem;
-        color: var(--text-0);
-        font-size: 0.9rem;
-        font-weight: 800;
-    }
-    .footer-links a,
-    .footer-bottom a {
-        display: block;
         width: fit-content;
-        margin: 0.45rem 0;
-        color: var(--subtext-0);
-        font-size: 0.9rem;
+        min-height: 2.25rem;
+        color: var(--text-1);
+        line-height: 1.4;
         text-decoration: none;
-        transition: color var(--transition-time-short) ease;
+        border-radius: 4px;
     }
-    .footer-links a:hover,
-    .footer-bottom a:hover {
+    a:hover,
+    a:focus-visible {
         color: var(--accent);
     }
-    .footer-links a:focus-visible,
-    .footer-bottom a:focus-visible {
+    a:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 3px;
-        border-radius: 2px;
     }
-    .footer-bottom {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 1rem;
-        padding-top: 1.25rem;
-        color: var(--subtext-0);
-        font-size: 0.82rem;
-        text-align: left;
+    .bottom {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: var(--divider-thin);
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
     }
-    .footer-bottom > div {
-        display: flex;
-        gap: 1.2rem;
+    small {
+        font-size: 0.85rem;
+        line-height: 1.6;
     }
-    .footer-bottom a {
-        margin: 0;
-        font-size: inherit;
+    .socials {
+        margin-left: auto;
     }
-    @media (max-width: 750px) {
-        .footer-inner {
-            padding-inline: 1rem;
+    .socials a:last-child {
+        min-width: 2rem;
+        justify-content: center;
+    }
+    @media (max-width: 900px) {
+        .main {
+            flex-direction: column;
         }
-        .footer-main {
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
+        nav {
+            width: 100%;
         }
-        .footer-links {
+        small {
+            order: 1;
             width: 100%;
         }
     }
-    @media (max-width: 480px) {
-        .footer-links {
-            grid-template-columns: repeat(2, 1fr);
-            row-gap: 1.5rem;
+    @media (max-width: 640px) {
+        nav {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem 1rem;
+        }
+        .brand {
+            width: 140px;
+        }
+        .bottom {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+        }
+        .socials {
+            order: -1;
+            margin-left: 0;
+            flex-wrap: wrap;
+            gap: 0 1rem;
+        }
+    }
+    @media (pointer: coarse) {
+        a {
+            min-height: 44px;
         }
     }
 </style>

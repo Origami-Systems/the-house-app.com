@@ -11,7 +11,7 @@ const posts = (await getCollection("blog"))
 
 <MainLayout title="Blog">
     <LargeTitleText>Blog</LargeTitleText>
-    <CardGrid>
+    <CardGrid class="post-grid">
         {posts.map(({ data }) => (
             <article class="ignore-div">
                 <a href={`/blog/${data.slug}`} class="link">
@@ -53,6 +53,9 @@ const posts = (await getCollection("blog"))
 </MainLayout>
 
 <style>
+    .card-grid.post-grid {
+        gap: 1rem;
+    }
     .link {
         display: flex;
         flex: 1;

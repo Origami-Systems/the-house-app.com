@@ -1,132 +1,289 @@
 ---
-import { Image } from "astro:assets";
-import SideBarGroup from "@/navigation/SideBarGroup.vue";
+import { AppSubmitButton } from "@origami-systems/ui";
+import { Menu, ChevronDown } from "@lucide/astro";
 import LocalSwitchThemes from "@/LocalSwitchThemes.vue";
-import TitleBarItem from "./TitleBarItem.vue";
-import faviconDark from "@assets/icons/dark/favicon.svg";
-import faviconLight from "@assets/icons/light/favicon.svg";
+import GuideIcon from "@/guides/GuideIcon.astro";
+import { guide } from "~/utils/houseGuide";
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+    ["Bugs", "/bugs-tracker"],
+    ["Blog", "/blog"],
+    ["Contact", "/contact"],
+];
 ---
 
-<nav id="title-bar">
-    <div class="left-controls">
-        <a href="/" class="icon-link">
-            <Image
-                src={faviconDark}
-                alt="Logo"
-                class="icon icon-dark"
-                width="30"
-                loading="eager"
-                fetchpriority="high"
+<nav id="title-bar" aria-label="Main">
+    <a href="/" aria-label="The House App home">
+        {["light", "dark"].map((mode) => (
+            <img
+                src={`/icons/${mode}/favicon.svg`}
+                class={mode + "-icon"}
+                alt=""
+                width="32"
+                height="32"
             />
-            <Image
-                src={faviconLight}
-                alt="Logo"
-                class="icon icon-light"
-                width="30"
-                loading="eager"
-                fetchpriority="high"
-            />
+        ))}
+    </a>
+    <div class="desktop">
+        <a href="/" aria-current={current === "/" ? "page" : undefined}>
+            Home
         </a>
-
-        <div class="tabs">
-            <TitleBarItem
-                id="tb-home"
-                to="/"
-                data-astro-prefetch
-                client:only="vue">Home</TitleBarItem
-            >
-            <TitleBarItem
-                id="tb-bugs"
-                to="/bugs-tracker"
-                data-astro-prefetch
-                client:only="vue">Bugs</TitleBarItem
-            >
-            <TitleBarItem
-                id="tb-blog"
-                to="/blog"
-                data-astro-prefetch
-                client:only="vue">Blog</TitleBarItem
-            >
-            <TitleBarItem
-                id="tb-contact"
-                to="/contact"
-                data-astro-prefetch
-                client:only="vue">Contact</TitleBarItem
-            >
+    </div>
+    <div class="desktop" data-hover-menu="feature-menu">
+        <AppSubmitButton
+            client:load
+            {...{ quiet: true, type: "button", popovertarget: "feature-menu" }}
+        >
+            Features <ChevronDown size={17} />
+        </AppSubmitButton>
+    </div>
+    <div class="desktop">
+        {links.map(([name, path]) => (
+            <a href={path} aria-current={current === path ? "page" : undefined}>
+                {name}
+            </a>
+        ))}
+    </div>
+    <a class="signin" href="https://app.the-house-app.com">
+        Log in
+    </a>
+    <LocalSwitchThemes client:only="vue" />
+    <div class="mobile">
+        <AppSubmitButton
+            client:load
+            {...{ quiet: true, type: "button", popovertarget: "mobile-menu" }}
+            aria-label="Menu"
+        >
+            <Menu />
+        </AppSubmitButton>
+    </div>
+    {["feature-menu", "mobile-menu"].map((id) => (
+        <div id={id} popover="auto">
+            {id === "mobile-menu" && (
+                <a href="/" aria-current={current === "/" ? "page" : undefined}>
+                    Home
+                </a>
+            )}
+            {guide.features.map((f) => {
+                const href = `/features/${f.slug}`;
+                return (
+                    <a
+                        href={href}
+                        aria-current={current === href ? "page" : undefined}
+                    >
+                        <span class="feature-icon">
+                            <GuideIcon name={f.icon} size={20} />
+                        </span>
+                        <span>
+                            {f.title}
+                            <small class="description">{f.summary}</small>
+                        </span>
+                    </a>
+                );
+            })}
+            {id === "mobile-menu" &&
+                links.map(([name, path]) => (
+                    <a
+                        href={path}
+                        aria-current={current === path ? "page" : undefined}
+                    >
+                        {name}
+                    </a>
+                ))}
         </div>
-    </div>
-    <div class="right-controls">
-        <LocalSwitchThemes client:only="vue" />
-    </div>
+    ))}
 </nav>
-<div class="sidebar">
-    <SideBarGroup client:only="vue" />
-</div>
+<script>
+    window.addEventListener("scroll", () => {
+        document
+            .querySelector<HTMLElement>("#title-bar :popover-open")
+            ?.hidePopover();
+    });
 
-<style is:global>
+    if (matchMedia("(hover: hover)").matches) {
+        for (const trigger of document.querySelectorAll<HTMLElement>(
+            "[data-hover-menu]",
+        )) {
+            const menu = document.getElementById(trigger.dataset.hoverMenu!);
+            if (!menu) continue;
+            let closeTimer: number | undefined;
+            let fromHover = false;
+            const open = () => {
+                clearTimeout(closeTimer);
+                if (!menu.matches(":popover-open")) {
+                    menu.showPopover();
+                    fromHover = true;
+                }
+            };
+            const close = () => {
+                if (!fromHover) return;
+                closeTimer = window.setTimeout(() => {
+                    menu.hidePopover();
+                    fromHover = false;
+                }, 200);
+            };
+            for (const el of [trigger, menu]) {
+                el.addEventListener("mouseenter", open);
+                el.addEventListener("mouseleave", close);
+            }
+            // A click after hovering keeps the menu open instead of toggling it shut.
+            trigger.addEventListener(
+                "click",
+                (e) => {
+                    if (fromHover && menu.matches(":popover-open")) {
+                        e.preventDefault();
+                        fromHover = false;
+                    }
+                },
+                true,
+            );
+            menu.addEventListener("toggle", (e) => {
+                if ((e as ToggleEvent).newState === "closed") fromHover = false;
+            });
+        }
+    }
+</script>
+<style>
+    nav,
+    .desktop,
+    a {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
     #title-bar {
         position: relative;
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-
         height: var(--title-bar-height);
-        padding-top: 0;
-
-        background-color: var(--background-0);
+        padding: 0 clamp(10px, 2vw, 32px);
         border-bottom: var(--divider-thin);
-        z-index: 999;
-        transition: var(--transitions);
+        font-size: 1.1rem;
+        font-weight: 700;
     }
-
-    #title-bar .left-controls,
-    #title-bar .right-controls {
-        display: flex;
-        align-items: center;
-        gap: 10px;
+    #title-bar :global(button[popovertarget]) {
+        border: none;
+        font: inherit;
+        background: transparent;
     }
-
-    #title-bar .left-controls {
-        padding-left: 20px;
+    #title-bar :global(button[popovertarget]),
+    a {
+        color: var(--text-0);
+        text-decoration: none;
+        padding: 8px;
+        border-radius: var(--border-radius);
     }
-
-    #title-bar .right-controls {
-        padding-right: 20px;
+    #title-bar :global(button[popovertarget]:hover),
+    a:hover,
+    [aria-current] {
+        background: var(--background-1);
     }
-
-    #title-bar .tabs {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
+    .feature-icon {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 14%, transparent);
     }
-
-    @media (max-width: 650px) {
-        .tabs {
-            display: none;
+    .signin {
+        margin-left: auto;
+        white-space: nowrap;
+    }
+    [popover] {
+        inset: calc(var(--title-bar-height) + 4px) auto auto
+            clamp(16px, 6vw, 100px);
+        margin: 0;
+        background: var(--background-0);
+        border: var(--border);
+        border-radius: var(--border-radius);
+        padding: 10px;
+        width: min(385px, 96vw);
+        max-height: calc(100dvh - var(--title-bar-height) - 14px);
+        overflow: auto;
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+        transform-origin: top left;
+        transition:
+            opacity 0.18s ease,
+            transform 0.18s ease,
+            overlay 0.18s allow-discrete,
+            display 0.18s allow-discrete;
+    }
+    [popover]:popover-open {
+        opacity: 1;
+        transform: none;
+    }
+    @starting-style {
+        [popover]:popover-open {
+            opacity: 0;
+            transform: translateY(-8px) scale(0.98);
         }
     }
-
-    @media (min-width: 650px) {
-        .sidebar {
-            display: none;
+    [popover] a {
+        padding: 12px;
+        font-size: 1rem;
+    }
+    [popover]:popover-open a {
+        animation: item-in 0.25s ease backwards;
+    }
+    [popover]:popover-open a:nth-child(2) {
+        animation-delay: 30ms;
+    }
+    [popover]:popover-open a:nth-child(3) {
+        animation-delay: 60ms;
+    }
+    [popover]:popover-open a:nth-child(4) {
+        animation-delay: 90ms;
+    }
+    [popover]:popover-open a:nth-child(5) {
+        animation-delay: 120ms;
+    }
+    @keyframes item-in {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
         }
     }
-
-    #title-bar .icon {
-        user-select: none;
-        vertical-align: middle;
+    @media (prefers-reduced-motion: reduce) {
+        [popover],
+        [popover] a {
+            transition: none;
+            animation: none !important;
+        }
     }
-
-    #title-bar .icon-dark {
+    small {
+        font-size: 0.85rem;
+        color: var(--subtext-0);
+    }
+    .description {
+        display: block;
+        font-weight: 400;
+    }
+    .mobile,
+    .dark-icon,
+    :global(html.dark) .light-icon {
         display: none;
     }
-
-    html.dark #title-bar .icon-light {
-        display: none;
+    :global(html.dark) .dark-icon {
+        display: block;
     }
-
-    html.dark #title-bar .icon-dark {
-        display: inline;
+    @media (max-width: 850px) {
+        .mobile {
+            display: flex;
+        }
+        .desktop,
+        #feature-menu {
+            display: none;
+        }
+        #mobile-menu {
+            left: auto;
+            right: 2vw;
+        }
+    }
+    @media (min-width: 851px) {
+        #mobile-menu {
+            display: none;
+        }
     }
 </style>

@@ -1,6 +1,7 @@
 ---
 type Props = {
     title?: string;
+    mainClass?: string;
     description?: string;
     type?: "website" | "article";
     publishedTime?: Date;
@@ -16,9 +17,10 @@ import TitleBar from "../components/navigation/TitleBar.astro";
 
 import "../styles/global.css";
 import "@origami-systems/ui/style.css";
+import "../styles/marketing.css";
 import { Apps } from "@origami-systems/config";
 
-const { title, ...head } = Astro.props;
+const { title, mainClass, ...head } = Astro.props;
 const pageTitle = title ? `${title} | ${Apps.house.title}` : Apps.house.title;
 const canonicalUrl = new URL(
     Astro.url.pathname,
@@ -36,7 +38,7 @@ const canonicalUrl = new URL(
         <header id="title-bar-layout-header">
             <TitleBar />
         </header>
-        <main id="title-bar-layout">
+        <main id="title-bar-layout" class={mainClass}>
             <slot />
         </main>
         <Footer />
@@ -50,7 +52,7 @@ const canonicalUrl = new URL(
         flex-direction: column;
         align-items: center;
         width: 100%;
-        padding: 0 10px 10px 10px;
+        padding: clamp(1.5rem, 4vw, 3rem) 1rem 1rem;
         transition:
             background-color var(--transition-time) ease,
             color var(--transition-time) ease,

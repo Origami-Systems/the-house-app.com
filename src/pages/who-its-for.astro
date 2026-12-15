@@ -1,0 +1,145 @@
+---
+import { Card, CardGrid } from "@origami-systems/ui";
+import GuideHeader from "@/guides/GuideHeader.astro";
+import MainLayout from "~/layouts/MainLayout.astro";
+import GuideIcon from "@/guides/GuideIcon.astro";
+import ExploreHouse from "@/ExploreHouse.astro";
+import { guide } from "~/utils/houseGuide";
+---
+
+<MainLayout
+    title="Who It’s For"
+    description={guide.whoLede}
+    mainClass="marketing guide-page"
+>
+    <GuideHeader />
+
+    <section class="page-section">
+        <CardGrid class="card-grid-wide" minWidth="360px">
+            {guide.audiences.map((audience) => (
+                <Card heading="h2">
+                    <span slot="title" class="card-title-row">
+                        <span class="feature-icon">
+                            <GuideIcon name={audience.icon} size={22} />
+                        </span>
+                        {audience.title}
+                    </span>
+                    <p>{audience.text}</p>
+                    <ul class="examples" aria-label="Examples">
+                        {audience.examples.map((example) => (
+                            <li>{example}</li>
+                        ))}
+                    </ul>
+                </Card>
+            ))}
+        </CardGrid>
+    </section>
+
+    <section class="page-section">
+        <div class="section-intro">
+            <h2>{guide.name} features</h2>
+        </div>
+        <ul class="feature-links">
+            {guide.features.map((feature) => (
+                <li>
+                    <a href={`/features/${feature.slug}`}>
+                        <span class="feature-icon">
+                            <GuideIcon name={feature.icon} size={22} />
+                        </span>
+                        <span>
+                            <strong>{feature.title}</strong>
+                            <span>{feature.summary}</span>
+                        </span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </section>
+
+    <section class="page-section">
+        <div class="section-intro">
+            <h2>When to pick something else.</h2>
+        </div>
+        <ul class="not-for">
+            {guide.notFor.map((item) => (
+                <li>{item}</li>
+            ))}
+        </ul>
+    </section>
+
+    <ExploreHouse />
+</MainLayout>
+
+<style>
+    .card-grid-wide {
+        gap: 1rem;
+    }
+    .examples {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        list-style: none;
+        margin: auto 0 0;
+        padding: 0;
+    }
+    .examples li {
+        border: 1px solid var(--background-2);
+        border-radius: var(--border-radius);
+        padding: 4px 10px;
+        color: var(--text-1);
+        font-size: 0.85rem;
+    }
+    .feature-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .feature-links li {
+        flex: 1 1 20rem;
+    }
+    .feature-links:has(> li:nth-child(4):last-child) li {
+        flex-basis: max(45%, 18rem);
+    }
+    .feature-links a {
+        display: flex;
+        gap: var(--space-control);
+        align-items: flex-start;
+        height: 100%;
+        box-sizing: border-box;
+        border: var(--border);
+        border-radius: var(--border-radius);
+        background: var(--card-background);
+        padding: 20px;
+        color: inherit;
+        text-decoration: none;
+        transition:
+            border-color var(--transition-time),
+            var(--color-transitions);
+    }
+    .feature-links a:is(:hover, :focus-visible) {
+        border-color: var(--accent);
+    }
+    .feature-links a > span:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        color: var(--subtext-0);
+        line-height: var(--line-height-body);
+    }
+    .feature-links strong {
+        color: var(--text-0);
+    }
+    .not-for li + li {
+        margin-top: 0.5rem;
+    }
+    .not-for {
+        margin: 0;
+        padding-left: 1.2rem;
+        color: var(--subtext-0);
+        font-size: 1.05rem;
+        line-height: 1.8;
+    }
+</style>
