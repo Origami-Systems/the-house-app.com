@@ -79,26 +79,10 @@ const structuredData =
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content={data.title} />
-<meta
-    name="theme-color"
-    media="(prefers-color-scheme: light)"
-    content="#f5fcff"
-/>
-<meta
-    name="theme-color"
-    media="(prefers-color-scheme: dark)"
-    content="#000001"
-/>
-<meta
-    name="background-color"
-    media="(prefers-color-scheme: light)"
-    content="#f5fcff"
-/>
-<meta
-    name="background-color"
-    media="(prefers-color-scheme: dark)"
-    content="#000001"
-/>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5fcff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000001" />
+<meta name="background-color" media="(prefers-color-scheme: light)" content="#f5fcff" />
+<meta name="background-color" media="(prefers-color-scheme: dark)" content="#000001" />
 <meta property="og:title" content={title} />
 <meta property="og:site_name" content={data.title} />
 <meta property="og:description" content={description} />
@@ -107,12 +91,7 @@ const structuredData =
 <meta property="og:url" content={canonicalUrl.href} />
 <meta property="og:image:alt" content={imageAlt} />
 <meta property="og:image" content={imageUrl} />
-{publishedTime && (
-    <meta
-        property="article:published_time"
-        content={publishedTime.toISOString()}
-    />
-)}
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:site" content="@_origamisystems" />
 <meta name="twitter:title" content={title} />
@@ -130,12 +109,7 @@ const structuredData =
 <meta name="generator" content={Astro.generator} />
 
 <link rel="manifest" href="/manifest.json" />
-<link
-    rel="icon"
-    type="image/png"
-    href="/icons/favicon-96x96.png"
-    sizes="96x96"
-/>
+<link rel="icon" type="image/png" href="/icons/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

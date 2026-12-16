@@ -13,21 +13,23 @@ const hasMeta = Astro.slots.has("meta");
 ---
 
 <article class="article-page">
-    <a class="back-link" href={backHref}>← {backLabel}</a>
+    <a class="back-link" href={backHref}>
+        ← {backLabel}
+    </a>
     <header class="article-heading">
         <LargeTitleText>{title}</LargeTitleText>
         <p>{description}</p>
     </header>
 
     <section class="article-container">
-        {
-            hasMeta && (
-                <div class="article-meta">
-                    <slot name="meta" />
-                </div>
-            )
-        }
-        <div class="article-content"><slot /></div>
+        {hasMeta && (
+            <div class="article-meta">
+                <slot name="meta" />
+            </div>
+        )}
+        <div class="article-content">
+            <slot />
+        </div>
     </section>
 </article>
 

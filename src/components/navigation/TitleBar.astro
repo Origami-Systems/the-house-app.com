@@ -32,8 +32,7 @@ const links = [
     <div class="desktop" data-hover-menu="feature-menu">
         <AppSubmitButton
             client:load
-            {...{ quiet: true, type: "button", popovertarget: "feature-menu" }}
-        >
+            {...{ quiet: true, type: "button", popovertarget: "feature-menu" }}>
             Features <ChevronDown size={17} />
         </AppSubmitButton>
     </div>
@@ -52,8 +51,7 @@ const links = [
         <AppSubmitButton
             client:load
             {...{ quiet: true, type: "button", popovertarget: "mobile-menu" }}
-            aria-label="Menu"
-        >
+            aria-label="Menu">
             <Menu />
         </AppSubmitButton>
     </div>
@@ -67,10 +65,7 @@ const links = [
             {guide.features.map((f) => {
                 const href = `/features/${f.slug}`;
                 return (
-                    <a
-                        href={href}
-                        aria-current={current === href ? "page" : undefined}
-                    >
+                    <a href={href} aria-current={current === href ? "page" : undefined}>
                         <span class="feature-icon">
                             <GuideIcon name={f.icon} size={20} />
                         </span>
@@ -83,10 +78,7 @@ const links = [
             })}
             {id === "mobile-menu" &&
                 links.map(([name, path]) => (
-                    <a
-                        href={path}
-                        aria-current={current === path ? "page" : undefined}
-                    >
+                    <a href={path} aria-current={current === path ? "page" : undefined}>
                         {name}
                     </a>
                 ))}
@@ -95,15 +87,11 @@ const links = [
 </nav>
 <script>
     window.addEventListener("scroll", () => {
-        document
-            .querySelector<HTMLElement>("#title-bar :popover-open")
-            ?.hidePopover();
+        document.querySelector<HTMLElement>("#title-bar :popover-open")?.hidePopover();
     });
 
     if (matchMedia("(hover: hover)").matches) {
-        for (const trigger of document.querySelectorAll<HTMLElement>(
-            "[data-hover-menu]",
-        )) {
+        for (const trigger of document.querySelectorAll<HTMLElement>("[data-hover-menu]")) {
             const menu = document.getElementById(trigger.dataset.hoverMenu!);
             if (!menu) continue;
             let closeTimer: number | undefined;
@@ -191,8 +179,7 @@ const links = [
         white-space: nowrap;
     }
     [popover] {
-        inset: calc(var(--title-bar-height) + 4px) auto auto
-            clamp(16px, 6vw, 100px);
+        inset: calc(var(--title-bar-height) + 4px) auto auto clamp(16px, 6vw, 100px);
         margin: 0;
         background: var(--background-0);
         border: var(--border);

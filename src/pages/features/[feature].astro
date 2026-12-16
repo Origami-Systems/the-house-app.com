@@ -14,11 +14,7 @@ const { feature } = Astro.props;
 const others = guide.features.filter((other) => other.slug !== feature.slug);
 ---
 
-<MainLayout
-    title={feature.title}
-    description={feature.summary}
-    mainClass="marketing guide-page"
->
+<MainLayout title={feature.title} description={feature.summary} mainClass="marketing guide-page">
     <GuideHeader feature={feature} />
 
     <article class="page-section detail">

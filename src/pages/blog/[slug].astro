@@ -8,12 +8,8 @@ export type Props = {
 };
 
 export async function getStaticPaths() {
-    const unsortedPosts = (await getCollection("blog")).filter(
-        ({ data }) => !data.draft,
-    );
-    const posts = unsortedPosts.sort(
-        (a, b) => Number(b.data.timestamp) - Number(a.data.timestamp),
-    );
+    const unsortedPosts = (await getCollection("blog")).filter(({ data }) => !data.draft);
+    const posts = unsortedPosts.sort((a, b) => Number(b.data.timestamp) - Number(a.data.timestamp));
     return posts.map((post) => ({
         params: { slug: post.data.slug },
         props: { post },
@@ -29,8 +25,7 @@ const { Content } = await render(post);
     title={post.data.title}
     description={post.data.description}
     type="article"
-    publishedTime={data.timestamp}
->
+    publishedTime={data.timestamp}>
     <article class="blog">
         <header>
             <h1>{data.title}</h1>

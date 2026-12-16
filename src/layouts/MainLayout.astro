@@ -22,10 +22,7 @@ import { Apps } from "@origami-systems/config";
 
 const { title, mainClass, ...head } = Astro.props;
 const pageTitle = title ? `${title} | ${Apps.house.title}` : Apps.house.title;
-const canonicalUrl = new URL(
-    Astro.url.pathname,
-    Astro.site ?? Astro.url.origin,
-);
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 ---
 
 <html lang="en" class="light">
