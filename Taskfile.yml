@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+tasks:
+    dev:
+        cmd: vpr dev
+    lint:
+        cmd: vp lint
+    lint:fix:
+        cmd: vp lint --fix
