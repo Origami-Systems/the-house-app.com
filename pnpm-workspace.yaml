@@ -1,6 +1,6 @@
 configDependencies:
-    "@origami-systems/pnpm-config": 1.3.0
-    "@origami-systems/pnpm-catalog": 0.0.8
+    "@origami-systems/pnpm-config": 1.4.0
+    "@origami-systems/pnpm-catalog": 0.1.0
 include:
     "@origami-systems/pnpm-config":
         - minimumReleaseAge

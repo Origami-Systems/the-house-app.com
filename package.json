@@ -20,7 +20,7 @@
         "@astrojs/sitemap": "3.7.8",
         "@astrojs/vue": "7.1.7",
         "@lucide/astro": "^1.92.0",
-        "@origami-systems/config": "^2.5.3",
+        "@origami-systems/config": "^2.6.1",
         "@origami-systems/ui": "7.11.0",
         "astro": "7.5.2",
         "sass": "^1.103.1",
