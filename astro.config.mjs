@@ -10,6 +10,8 @@ import mdx from "@astrojs/mdx";
 export default defineConfig({
     site: "https://the-house-app.com",
     output: "static",
+    // Astro 7 drops the space at a line break before a link or bold text by default, which joins words.
+    compressHTML: true,
     integrations: [vue(), sitemap(), mdx()],
     experimental: {
         contentIntellisense: true,

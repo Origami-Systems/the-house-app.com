@@ -15,15 +15,14 @@ import BugsAndFeatureRequests from "@/bugs-tracker/BugsAndFeatureRequests.vue";
                 feel free to report it so we can work on fixing it. Your feedback is invaluable in
                 helping us improve the app and provide a better experience for all users.
             </p>
+            {/* Keeps the link and the punctuation after it together. */}
+            {/* prettier-ignore */}
             <p>
                 For a comprehensive and up-to-date overview of reported bugs, please visit our
                 <a
                     class="text-link"
                     href="https://github.com/Origami-Systems/issues/issues"
-                    target="_blank">
-                    GitHub Issues page
-                </a>
-                .
+                    target="_blank">GitHub Issues page</a>.
             </p>
         </Card>
         <BugsAndFeatureRequests client:only="vue" />
